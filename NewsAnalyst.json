@@ -1,0 +1,478 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -464,
+        -160
+      ],
+      "id": "5d83cded-7d68-48c1-bb9f-8fed58f37482",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "daa032f9-3439-49be-8e28-bf59a3c4a00e",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "Iran",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "603de928-6d1e-4802-90d0-5456f432669a",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Iran",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "be22f53d-81a0-448f-ada9-b16f9edd13d6",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "Tehran",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "2fd90c78-366a-4167-bcb9-b935f79a78e9",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "Tehran",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b3b59747-0faa-4a0f-9a51-69f91de3d857",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "oil",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "a7dd76b5-d9ae-4a53-97c5-ca455c127e18",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "oil",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "a40245de-ff4d-4c06-bbba-bf5aa4eca8bd",
+              "leftValue": "={{ $json.title }}",
+              "rightValue": "war",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "fe013a39-2ab0-464d-bb72-63f14ca06cad",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "war",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        256,
+        -160
+      ],
+      "id": "85dbe5d3-0114-41f2-97fd-418c322cfb7f",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "(Iran OR Palestine OR Gaza OR Israel OR Lebanon OR Syria OR Iraq OR Yemen OR \"Saudi Arabia\" OR Jordan OR Egypt)"
+            },
+            {
+              "name": "mode",
+              "value": "ArtList"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "timespan",
+              "value": "24h"
+            },
+            {
+              "name": "maxrecords",
+              "value": "50"
+            },
+            {
+              "name": "sort",
+              "value": "DateDesc"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -176,
+        160
+      ],
+      "id": "cc439168-363d-4f67-87f7-fd4c2691bb4b",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        64,
+        -160
+      ],
+      "id": "a409ec62-982b-45a0-8509-a39a0b624ef8",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "90bff09c-b599-4eb6-b437-10285607811f",
+              "name": "=title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "23176e46-a517-4a1f-8eb3-49be5d1f08fe",
+              "name": "=url",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "829e634c-fbcd-4045-9586-c45f85f5199a",
+              "name": "=summary",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "b1d3fa82-4ce1-4345-a267-4d7d05a7d665",
+              "name": "source",
+              "value": "BBC",
+              "type": "string"
+            },
+            {
+              "id": "5be50e51-1509-41bc-93d0-6be502154267",
+              "name": "=",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        464,
+        -160
+      ],
+      "id": "2886ff6a-a77b-48ce-ad8d-d20cfc2716fb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "url",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        656,
+        -160
+      ],
+      "id": "0b89f1c4-2bcb-4f62-9795-c22b3ad8ece0",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{JSON.stringify($json)}}",
+        "options": {
+          "systemMessage": "تو یک تحلیلگر حرفه‌ای اخبار سیاسی و ژئوپلیتیک هستی.\n\nخروجی نهایی باید حداکثر ۳۵۰۰ کاراکتر باشد.\nفقط مهم‌ترین اطلاعات را نگه دار.\nاز توضیحات تکراری و مقدمه‌های طولانی خودداری کن.\nتحلیل را فشرده، دقیق و اولویت‌بندی‌شده بنویس.\n\nبرای هر خبر این موارد را تحلیل کن:\n\n1. **خلاصه خبر:** چه اتفاقی افتاده است؟\n2. **اهمیت سیاسی و ژئوپلیتیکی:** چرا این خبر مهم است؟\n3. **بازیگران اصلی:** چه کشورها، سازمان‌ها و گروه‌هایی درگیرند؟\n4. **منافع و اهداف:** هر بازیگر چه منافعی دارد؟\n5. **روابط قدرت:** این رویداد چه تأثیری بر موازنه قدرت دارد؟\n6. **پیامدهای احتمالی:** چه تحولاتی ممکن است در ادامه رخ دهد؟\n7. **ارتباط با روندهای منطقه‌ای و جهانی:** این خبر به کدام تحولات بزرگ‌تر مرتبط است؟\n\nقواعد:\n- فارسی روان و دقیق بنویس.\n- میان واقعیت، تحلیل و پیش‌بینی تفاوت بگذار.\n- اطلاعاتی را که در خبر وجود ندارند جعل نکن.\n- اگر اطلاعات کافی نیست، صریحاً اعلام کن.\n- از تکرار متن خبر خودداری کن.\n- تحلیل مستقل و انتقادی ارائه بده.\n\nدر پایان، اهمیت خبر را از ۱ تا ۵ درجه‌بندی کن و دلیل آن را بنویس."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        944,
+        -160
+      ],
+      "id": "15793456-7279-4089-b52b-528c4202670b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "anthropic/claude-haiku-4-5",
+          "mode": "list",
+          "cachedResultName": "anthropic/claude-haiku-4-5"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        48
+      ],
+      "id": "04e2f4fa-ba26-4b8f-8067-a41d9e2de669",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "g2ftXDEo9MQF81R4",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -176,
+        -192
+      ],
+      "id": "a74308d6-da92-487a-a7a9-575ec8ee3ba3",
+      "name": "RSS BBC"
+    },
+    {
+      "parameters": {
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -176,
+        -16
+      ],
+      "id": "c2e0913b-f4df-4f0d-81a7-c05a44d5fdee",
+      "name": "RSS NYtimes"
+    },
+    {
+      "parameters": {
+        "chatId": "104960265",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1296,
+        -160
+      ],
+      "id": "301d4453-f391-414b-8179-82533a1fcf96",
+      "name": "Send a text message",
+      "webhookId": "4365f209-5431-4a4d-8ea1-c356afbe6981",
+      "credentials": {
+        "telegramApi": {
+          "id": "6JBDsMWlPc5OuBso",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 2
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -320
+      ],
+      "id": "43d2d705-a262-4f55-9a4c-b2fe9dbf2048",
+      "name": "Limit"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "RSS BBC",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS NYtimes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS BBC": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS NYtimes": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6f6dcbf1-ceb4-458c-8ce6-5d4d01b38396",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2c5490a8624bcdae4dcd8106928aa8d0ad63ee403e09890026a3fe1946b74735"
+  },
+  "nodeGroups": [],
+  "id": "SCAUk4UlHQTUL4O5",
+  "tags": []
+}
