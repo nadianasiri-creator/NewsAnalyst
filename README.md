@@ -6,6 +6,8 @@ NewsAnalyst collects international news about Iran and the Middle East, processe
 
 ### ⚙️ Workflow
 
+![NewsAnalyst Workflow](NewsAnalyst.png)
+
 `Schedule Trigger → RSS Feeds → Merge → Filter → Edit Fields → Remove Duplicates → Limit → AI Agent → Telegram`
 
 ### 🛠️ Tech Stack
